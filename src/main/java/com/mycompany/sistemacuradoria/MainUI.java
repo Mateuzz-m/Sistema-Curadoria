@@ -11,6 +11,7 @@ import javax.swing.table.TableRowSorter;
 import javax.swing.JOptionPane;
 import javax.swing.*;
 import java.awt.*;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
@@ -148,7 +149,7 @@ public class MainUI extends JFrame {
         
         btCriarPost = styledButton("✍️ Criar Post");
         btPosts = styledButton("📰 Ver Posts");
-        btPostsFiltrados = styledButton("Posts Filtrados");
+        btPostsFiltrados = styledButton("📰 Posts Filtrados");
         
         JButton btPerfil = styledButton("👤 Meu Perfil");
         
@@ -291,15 +292,15 @@ public class MainUI extends JFrame {
         "Aqui você encontra conteúdos, postagens e materiais sobre ética digital,\n"
       + "cibersegurança, privacidade e inteligência artificial.\n\n"
       + "Navegue pelas opções ao lado e aproveite a plataforma!"
-            
     );
-    texto.setFont(new Font("Segoe UI", Font.PLAIN, 36));
+
     texto.setEditable(false);
     texto.setOpaque(false);
+    texto.setFont(new Font("Segoe UI", Font.PLAIN, 22));
     texto.setForeground(new Color(40, 40, 40));
     texto.setLineWrap(true);
     texto.setWrapStyleWord(true);
-    texto.setBorder(BorderFactory.createEmptyBorder(10, 10, 400, 200));
+    texto.setBorder(BorderFactory.createEmptyBorder(10, 0, 300, 200));
 
     c.gridx = 0;
     c.gridy = 0;
@@ -320,7 +321,7 @@ public class MainUI extends JFrame {
 
     c.gridx = 0;
     c.gridy = 1;
-    c.insets = new Insets(30, 40, 100, 40);
+    c.insets = new Insets(30, 40, 10, 40);
     centro.add(btVideo, c);
 
     home.add(centro, BorderLayout.CENTER);
@@ -331,12 +332,13 @@ public class MainUI extends JFrame {
 
     private void abrirVideo() {
     try {
-        File video = new File("C:\\Users\\mathe\\Downloads\\WhatsApp Video 2025-11-25 at 01.00.21.mp4");
+        File video = new File("C:\\Users\\mathe\\OneDrive\\Documentos\\Matheus - Cursos\\Geral\\Vídeo Apresentação.mp4");
         Desktop.getDesktop().open(video);
     } catch (Exception e) {
         JOptionPane.showMessageDialog(null, "Erro ao abrir o vídeo: " + e.getMessage());
-    }
     }
+}
+
 
 
     // === LOGIN (Lógica de Visibilidade Integrada) ===
@@ -601,7 +603,7 @@ private JPanel buildCadastro() {
         posts.add(novoPost); 
         updatePostsList();
 
-        JOptionPane.showMessageDialog(p, "Post publicado (Simulado).", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(p, "Post publicado.", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
 
         titulo.setText(""); 
         texto.setText("");
@@ -915,7 +917,7 @@ private JScrollPane buildVerPosts() {
 
         @Override
         public boolean isCellEditable(int row, int column) {
-            return false; // tabela somente leitura
+            return true; // tabela editável
         }
     };
      
@@ -1065,7 +1067,7 @@ private JScrollPane buildVerPosts() {
 
         @Override
         public boolean isCellEditable(int row, int column) {
-            return false; // tabela somente leitura
+            return true; // tabela editável
         }
     };
 
